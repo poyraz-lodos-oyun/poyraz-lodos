@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: poyraz-lodos
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /saglik
