@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poyraz & Lodos</title>
+<meta name="description" content="Tarayıcıda oynanan takım tabanlı 3D nişancı oyunu. Linke gir, arkadaşlarınla oyna.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<main id="menu">
+  <h1><span>Poyraz</span><i>&amp;</i><span>Lodos</span></h1>
+  <p class="sub">İki rüzgâr, bir fener. Rakip takımı temizle ya da feneri ele geçir.</p>
+  <form id="form">
+    <label for="name">Takma adın</label>
+    <input id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Adını yaz">
+    <button class="big" id="play" type="submit">Hemen oyna</button>
+    <div class="cols">
+      <div><h2>Oda kur</h2>
+        <label for="fill">Takım boyu (boşları bot doldurur)</label>
+        <select id="fill"><option value="0">Bot olmasın</option><option value="2">2'ye 2</option><option value="3" selected>3'e 3</option><option value="4">4'e 4</option><option value="5">5'e 5</option></select>
+        <label for="level">Bot zorluğu</label>
+        <select id="level"><option value="0">Kolay</option><option value="1" selected>Normal</option><option value="2">Zor</option></select>
+        <button type="button" id="make">Oda kur</button></div>
+      <div><h2>Koda katıl</h2>
+        <label for="code">4 harfli oda kodu</label>
+        <input id="code" maxlength="4" autocomplete="off" spellcheck="false" placeholder="ABCD">
+        <button type="button" id="join">Odaya gir</button></div>
+    </div>
+    <p id="msg" role="status"></p>
+  </form>
+  <p class="keys"><b>WASD</b> yürü <b>Boşluk</b> zıpla <b>C</b> eğil <b>Shift</b> sessiz yürü <b>R</b> doldur <b>B</b> silah al <b>Sağ tık</b> nişan</p>
+</main>
+
+<div id="hud" hidden>
+  <div id="scope"><i></i></div><div id="vig"></div><div id="dirs"></div>
+  <div id="x"><i></i><i></i><i></i><i></i><b></b></div><div id="hm"><i></i><i></i><i></i><i></i></div>
+  <div id="top"><div class="t0"><em id="al0"></em><b id="s0">0</b></div><div id="clock"><b id="time">0:00</b><span id="phase"></span></div><div class="t1"><b id="s1">0</b><em id="al1"></em></div></div>
+  <div id="cap"><i></i><span></span></div>
+  <canvas id="map" width="190" height="136"></canvas>
+  <div id="feed"></div><div id="net"></div>
+  <div id="big"><b></b><span></span></div><div id="hint"></div>
+  <div id="life"><div><b id="hp">100</b><span>can</span></div><div><b id="ar">0</b><span>zırh</span></div><div class="mo"><b id="mo">₺800</b></div></div>
+  <div id="gun"><div id="slots"></div><div class="am"><b id="am">12</b><span id="mg">/12</span></div><div id="wn"></div></div>
+  <div id="chat"><div id="log"></div><input id="say" maxlength="90" autocomplete="off" placeholder="Yaz, Enter'a bas" hidden></div>
+  <div id="buy" class="panel" hidden><h2>Silah al <span id="bm"></span></h2><div id="items"></div><p>Rakamlarla da alabilirsin. Kapatmak için <b>B</b>.</p></div>
+  <div id="board" class="panel" hidden><div class="bt t0"><h2>Poyraz</h2><table></table></div><div class="bt t1"><h2>Lodos</h2><table></table></div></div>
+</div>
+
+<div id="pause" class="panel" hidden>
+  <h2>Oda <b id="rc"></b></h2>
+  <button class="big" id="go">Devam</button>
+  <button id="copy">Davet linkini kopyala</button>
+  <label for="sens">Fare hızı <output id="sensO"></output></label><input id="sens" type="range" min="0.2" max="4" step="0.05">
+  <label for="fov">Görüş açısı <output id="fovO"></output></label><input id="fov" type="range" min="65" max="100" step="1">
+  <label for="vol">Ses <output id="volO"></output></label><input id="vol" type="range" min="0" max="1" step="0.05">
+  <label for="q">Görüntü kalitesi</label><select id="q"><option value="auto">Otomatik</option><option value="1.5">Yüksek</option><option value="1">Orta</option><option value="0.7">Düşük</option></select>
+  <div class="row"><button id="swap">Takım değiştir</button><button id="quit">Oyundan çık</button></div>
+</div>
+<div id="lost" hidden><b>Bağlantı koptu</b><span>Yeniden bağlanıyor, yerin 45 saniye saklı.</span></div>
+<div id="fatal" hidden><b></b><span></span></div>
+<script type="module" src="client.js"></script>
+</body>
+</html>
